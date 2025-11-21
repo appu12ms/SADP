@@ -1,0 +1,55 @@
+slip 10 
+
+Q.2 Write python programs on Pi like:                                                                                    
+a) Print a name 'n' times, where name and n are read from standard input, using for and 
+while loops.                                                                                                                       
+b) Handle Divided by Zero Exception.                                                                             
+c) Print current time for 10 times with an interval of10seconds.                                       
+d) Read a fileline byline and print the word count of each line
+
+
+a) 
+
+name = input("Enter your name: ")
+n = int(input("Enter how many times to print: "))
+
+print("\nUsing for loop:")
+for i in range(n):
+    print(name)
+
+
+b) 
+try:
+    a = float(input("Enter numerator: "))
+    b = float(input("Enter denominator: "))
+
+    result = a / b
+    print("Result =", result)
+
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero!")
+
+c)
+
+import time
+from datetime import datetime
+
+for i in range(10):
+    current_time = datetime.now().strftime("%H:%M:%S")
+    print("Current Time:", current_time)
+    time.sleep(10)    # wait 10 seconds
+
+d)
+filename = input("Enter file name: ")
+
+try:
+    with open(filename, "r") as file:
+        line_number = 1
+        for line in file:
+            words = line.split()
+            print(f"Line {line_number} Word Count: {len(words)}")
+            line_number += 1
+
+except FileNotFoundError:
+    print("Error: File not found!")
+

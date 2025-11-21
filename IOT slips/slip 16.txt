@@ -1,0 +1,32 @@
+slip 16
+
+Q.2 Write a program to connect with the available Wi-Fi using Arduino.
+
+
+#include <WiFi.h>  
+// For ESP8266 use:  #include <ESP8266WiFi.h>
+
+const char* ssid = "YOUR_WIFI_NAME";        // Enter WiFi Name
+const char* password = "YOUR_WIFI_PASSWORD"; // Enter WiFi Password
+
+void setup() {
+    Serial.begin(115200);
+    delay(1000);
+
+    Serial.println("Connecting to WiFi...");
+    WiFi.begin(ssid, password);
+
+    // Wait until connected
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(500);
+        Serial.print(".");
+    }
+
+    Serial.println("\nConnected to WiFi!");
+    Serial.print("IP Address: ");
+    Serial.println(WiFi.localIP());
+}
+
+void loop() {
+    // Nothing to do here
+}

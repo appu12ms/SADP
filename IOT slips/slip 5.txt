@@ -1,0 +1,40 @@
+slip 5
+  
+Q.2 Write a program to connect with the available Wi-Fi using Arduino. 
+
+
+#include <Arduino.h>
+#include <WiFi.h>
+
+const char* ssid = "YourWiFiName";       // Enter WiFi name
+const char* password = "YourPassword";   // Enter WiFi password
+
+void setup()
+{
+    Serial.begin(115200);
+
+    Serial.println("Connecting to Wi-Fi...");
+    WiFi.begin(ssid, password);    // Start WiFi connection
+
+    // Wait until connected
+    while (WiFi.status() != WL_CONNECTED) 
+    {
+        delay(500);
+        Serial.print(".");
+    }
+
+    Serial.println("\nConnected to Wi-Fi!");
+    Serial.print("IP Address: ");
+    Serial.println(WiFi.localIP());   // Print assigned IP address
+}
+
+void loop()
+{
+    // If WiFi disconnected → Try reconnecting
+    if (WiFi.status() != WL_CONNECTED)
+    {
+        Serial.println("Wi-Fi lost. Reconnecting...");
+        WiFi.reconnect();
+        delay(2000);
+    }
+}

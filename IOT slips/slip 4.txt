@@ -1,0 +1,41 @@
+slip 4
+
+Q.2 Write a program to sense a finger when it is placed on the board Arduino. 
+
+
+#include <Arduino.h>
+
+#define TOUCH_PIN 8   // Touch sensor OUT pin
+#define LED 7         // LED pin
+
+int touchValue = 0;
+
+void setup()
+{
+    pinMode(TOUCH_PIN, INPUT); 
+    pinMode(LED, OUTPUT);
+
+    Serial.begin(9600);
+}
+
+void loop()
+{
+    // Read touch sensor state
+    touchValue = digitalRead(TOUCH_PIN);
+
+    // Display sensor value
+    Serial.print("Touch Status: ");
+    Serial.println(touchValue);
+
+    // If finger is placed on touch sensor
+    if (touchValue == HIGH)
+    {
+        digitalWrite(LED, HIGH);   // LED ON
+    }
+    else
+    {
+        digitalWrite(LED, LOW);    // LED OFF
+    }
+
+    delay(200);
+}

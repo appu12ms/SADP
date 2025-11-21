@@ -1,0 +1,33 @@
+slip 14
+
+Q.2 Write a program to detects the vibration of an object with sensor using Arduino. 
+
+
+#define VIBRATION_PIN 8   // Digital input from vibration sensor
+#define LED_PIN 7         // LED output
+
+int sensorValue = 0;
+
+void setup() {
+    pinMode(VIBRATION_PIN, INPUT);
+    pinMode(LED_PIN, OUTPUT);
+    Serial.begin(9600);
+}
+
+void loop() {
+
+    sensorValue = digitalRead(VIBRATION_PIN);
+
+    if (sensorValue == HIGH) {
+        Serial.println("Vibration Detected!");
+        digitalWrite(LED_PIN, HIGH);   // Turn LED ON
+        delay(200);
+        digitalWrite(LED_PIN, LOW);    // Blink LED
+        delay(200);
+    } else {
+        Serial.println("No vibration...");
+        digitalWrite(LED_PIN, LOW);    // LED OFF when no vibration
+    }
+
+    delay(100);
+}

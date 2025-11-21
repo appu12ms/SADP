@@ -1,0 +1,93 @@
+slip 11
+
+Q.2 Run some python programs on Pi like  
+a) Light an LED through Python program 
+b) Get input from two switches and switch on corresponding LEDs  
+c) Flash an LED at a given on time and off time cycle, where the two times are taken      
+from a file
+
+a)
+ # Light an LED using Raspberry Pi Python Program
+import RPi.GPIO as GPIO
+import time
+
+LED = 17                     # LED connected to GPIO17
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(LED, GPIO.OUT)
+
+GPIO.output(LED, True)       # Turn ON LED
+print("LED ON")
+time.sleep(5)                # Keep LED ON for 5 seconds
+
+GPIO.output(LED, False)      # Turn OFF LED
+print("LED OFF")
+
+GPIO.cleanup()
+
+b)
+# Two switches controlling two LEDs
+import RPi.GPIO as GPIO
+import time
+
+LED1 = 17
+LED2 = 27
+SW1  = 22
+SW2  = 23
+
+GPIO.setmode(GPIO.BCM)
+
+GPIO.setup(LED1, GPIO.OUT)
+GPIO.setup(LED2, GPIO.OUT)
+
+GPIO.setup(SW1, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.setup(SW2, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+print("Press switches...")
+
+while True:
+    if GPIO.input(SW1) == GPIO.LOW:    # Switch 1 pressed
+        GPIO.output(LED1, True)
+    else:
+        GPIO.output(LED1, False)
+
+    if GPIO.input(SW2) == GPIO.LOW:    # Switch 2 pressed
+        GPIO.output(LED2, True)
+    else:
+        GPIO.output(LED2, False)
+
+    time.sleep(0.1)
+ 
+c) c) Flash an LED at a given ON time and OFF time cycle, times taken from file
+
+Step 1 — Create a file named timing.txt
+
+0.5
+1.0
+
+step 2
+
+# Flash LED with ON/OFF time read from file
+import RPi.GPIO as GPIO
+import time
+
+LED = 21
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(LED, GPIO.OUT)
+
+# Read ON and OFF time from file
+with open("timing.txt", "r") as f:
+    on_time = float(f.readline().strip())
+    off_time = float(f.readline().strip())
+
+print("ON time =", on_time)
+print("OFF time =", off_time)
+
+while True:
+    GPIO.output(LED, True)
+    time.sleep(on_time)
+
+    GPIO.output(LED, False)
+    time.sleep(off_time)
+

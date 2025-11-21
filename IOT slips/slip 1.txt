@@ -1,0 +1,59 @@
+slip 1 
+
+Q.2 Write a program to sense the available networks using Arduino
+
+
+#include <WiFi.h>
+
+void setup() 
+{
+    Serial.begin(115200);
+
+    // Set ESP32 to Station Mode (Client Mode)
+    WiFi.mode(WIFI_STA);
+    WiFi.disconnect();   // Disconnect from any previous WiFi
+    delay(1000);
+
+    Serial.println("Scanning for available WiFi networks...\n");
+}
+
+void loop() 
+{
+    int count = WiFi.scanNetworks();   // Scan WiFi networks
+    Serial.println("Scan completed!");
+
+    if (count <= 0) 
+    {
+        Serial.println("No WiFi networks found.\n");
+    } 
+    else 
+    {
+        Serial.print(count);
+        Serial.println(" networks found:\n");
+
+        for (int i = 0; i < count; i++) 
+        {
+            Serial.print("Network ");
+            Serial.print(i + 1);
+            Serial.println(":");
+
+            Serial.print("  SSID: ");
+            Serial.println(WiFi.SSID(i));
+
+            Serial.print("  Signal Strength (RSSI): ");
+            Serial.print(WiFi.RSSI(i));
+            Serial.println(" dBm");
+
+            Serial.print("  Encryption: ");
+            if (WiFi.encryptionType(i) == WIFI_AUTH_OPEN)
+                Serial.println("Open");
+            else
+                Serial.println("Encrypted");
+
+            Serial.println();
+        }
+    }
+
+    Serial.println("Scanning again in 5 seconds...\n");
+    delay(5000);   // Wait before next scan
+}

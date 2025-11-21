@@ -1,0 +1,39 @@
+slip 7
+
+Q.2 Write a program for LDR to vary the light intensity of LED using 
+Arduino.
+
+#include <Arduino.h>
+
+#define LDR_PIN A0       // LDR connected to analog pin A0
+#define LED_PIN 9        // PWM pin for LED
+
+int ldrValue = 0;
+int ledBrightness = 0;
+
+void setup()
+{
+    pinMode(LED_PIN, OUTPUT);
+    Serial.begin(9600);
+}
+
+void loop()
+{
+    // Read LDR value (0 - 1023)
+    ldrValue = analogRead(LDR_PIN);
+
+    // Convert LDR reading to LED brightness (0 - 255 for PWM)
+    ledBrightness = map(ldrValue, 0, 1023, 255, 0);
+    // (More light → lower LED brightness)
+
+    // Apply PWM to LED
+    analogWrite(LED_PIN, ledBrightness);
+
+    // Print values
+    Serial.print("LDR Value: ");
+    Serial.print(ldrValue);
+    Serial.print(" | LED Brightness: ");
+    Serial.println(ledBrightness);
+
+    delay(200);
+}

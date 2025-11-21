@@ -1,0 +1,47 @@
+slip 8
+
+Q.2 Start Raspberry Pi and execute various Linux commands in command terminal window:           
+ls, cd, touch, mv, rm, man, mkdir, rmdir, tar, gzip, cat, more, less, ps, sudo, cron, chown, 
+chgrp, pingetc.
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    printf("Executing basic Linux commands on Raspberry Pi...\n\n");
+
+    system("ls");                      // List directory contents
+    system("mkdir test_folder");       // Create folder
+    system("cd test_folder");          // Change directory (works only inside shell)
+    system("touch file1.txt");         // Create empty file
+    system("echo 'Hello Pi' > file1.txt");
+
+    system("cat file1.txt");           // Display file contents
+    system("mv file1.txt newfile.txt");// Rename file
+    system("cp newfile.txt ../copy.txt");
+
+    system("ps");                      // Show running processes
+
+    system("chmod 755 newfile.txt");   // Change permissions
+    system("chown pi newfile.txt");    // Change owner (sudo required if user not owner)
+    system("chgrp pi newfile.txt");    // Change group
+
+    system("echo 'Testing gzip' > temp.txt");
+    system("gzip temp.txt");           // Compress file
+    system("gunzip temp.txt.gz");      // Decompress file
+
+    system("tar -cvf archive.tar newfile.txt");  // Create tar archive
+    system("tar -xvf archive.tar");             // Extract archive
+
+    system("rm newfile.txt");          // Remove file
+    system("rm ../copy.txt");          // Remove copied file
+
+    system("rmdir test_folder");       // Remove folder
+
+    system("ping -c 3 google.com");    // Ping a server
+
+    printf("\nAll commands executed.\n");
+
+    return 0;
+}

@@ -1,0 +1,59 @@
+sip 2  Q.2 Write a program to measure the distance using ultrasonic sensor and make LED blink 
+using Arduino.
+
+
+#include <Arduino.h>
+
+#define TRIG 9
+#define ECHO 10
+#define LED 7
+
+long duration;
+int distance;
+
+void setup() 
+{
+    pinMode(TRIG, OUTPUT);
+    pinMode(ECHO, INPUT);
+    pinMode(LED, OUTPUT);
+
+    Serial.begin(9600);
+}
+
+void loop() 
+{
+    // Clear TRIG pin
+    digitalWrite(TRIG, LOW);
+    delayMicroseconds(2);
+
+    // Send 10 microsecond pulse
+    digitalWrite(TRIG, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(TRIG, LOW);
+
+    // Read echo time in microseconds
+    duration = pulseIn(ECHO, HIGH);
+
+    // Convert time to distance in cm
+    distance = (int)(duration * 0.034 / 2);
+
+    // Print distance
+    Serial.print("Distance: ");
+    Serial.print(distance);
+    Serial.println(" cm");
+
+    // If object is closer than 20 cm → Blink LED
+    if (distance < 20)
+    {
+        digitalWrite(LED, HIGH);
+        delay(200);
+        digitalWrite(LED, LOW);
+        delay(200);
+    }
+    else
+    {
+        digitalWrite(LED, LOW);  // LED Off
+    }
+
+    delay(300);
+}

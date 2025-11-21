@@ -1,0 +1,44 @@
+slip 6
+
+Q.2 Write a program to get temperature notification using Arduino. 
+
+#include <Arduino.h>
+
+#define TEMP_PIN A0     // LM35 analog pin
+#define LED 7           // Notification LED
+
+int sensorValue = 0;
+float temperature = 0.0;
+
+void setup()
+{
+    pinMode(LED, OUTPUT);
+    Serial.begin(9600);
+}
+
+void loop()
+{
+    // Read analog value from LM35
+    sensorValue = analogRead(TEMP_PIN);
+
+    // Convert analog value to temperature (10mV per °C)
+    // ADC value (0–1023) → voltage → temperature
+    temperature = (sensorValue * 5.0 / 1023.0) * 100.0;
+
+    // Print temperature
+    Serial.print("Temperature: ");
+    Serial.print(temperature);
+    Serial.println(" °C");
+
+    // Notification condition
+    if (temperature > 35.0)
+    {
+        digitalWrite(LED, HIGH);   // LED ON - High temperature
+    }
+    else
+    {
+        digitalWrite(LED, LOW);    // LED OFF
+    }
+
+    delay(500);
+}
