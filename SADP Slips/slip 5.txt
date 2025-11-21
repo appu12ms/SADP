@@ -1,0 +1,45 @@
+slip 5
+Q.1 Write a Java Program to implement Adapter pattern for Enumeration iterator 
+
+import java.util.*;
+
+class EnumerationIteratorAdapter implements Iterator<Object> {
+    private Enumeration<?> enumeration;
+
+    public EnumerationIteratorAdapter(Enumeration<?> enumeration) {
+        this.enumeration = enumeration;
+    }
+
+    @Override
+    public boolean hasNext() {
+        return enumeration.hasMoreElements();
+    }
+
+    @Override
+    public Object next() {
+        return enumeration.nextElement();
+    }
+
+    @Override
+    public void remove() {
+        throw new UnsupportedOperationException("Remove not supported");
+    }
+}
+
+public class AdapterPatternDemo {
+    public static void main(String[] args) {
+        Vector<String> vector = new Vector<>();
+        vector.add("Apple");
+        vector.add("Banana");
+        vector.add("Cherry");
+
+        Enumeration<String> enumeration = vector.elements();
+
+        Iterator<Object> iterator = new EnumerationIteratorAdapter(enumeration);
+
+        System.out.println("Iterating using Adapter (Enumeration → Iterator):");
+        while (iterator.hasNext()) {
+            System.out.println(iterator.next());
+        }
+    }
+}

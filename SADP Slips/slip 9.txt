@@ -1,0 +1,109 @@
+slip 9
+
+Q.1 Design simple HR Application using Spring Framework
+
+
+1️⃣ Employee.java
+
+package com.hrapp;
+
+public class Employee {
+    private int id;
+    private String name;
+    private String department;
+
+    public Employee() {}
+
+    public Employee(int id, String name, String department) {
+        this.id = id;
+        this.name = name;
+        this.department = department;
+    }
+
+    public int getId() {
+        return id;
+    }
+    public String getName() {
+        return name;
+    }
+    public String getDepartment() {
+        return department;
+    }
+
+    public String toString() {
+        return "Employee [ID=" + id + ", Name=" + name + ", Department=" + department + "]";
+    }
+}
+
+
+2️⃣ EmployeeService.java
+
+package com.hrapp;
+
+import java.util.List;
+
+public interface EmployeeService {
+    void addEmployee(Employee employee);
+    List<Employee> getAllEmployees();
+}
+
+
+3️⃣ EmployeeServiceImpl.java
+package com.hrapp;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class EmployeeServiceImpl implements EmployeeService {
+    private List<Employee> employeeList = new ArrayList<>();
+
+    public void addEmployee(Employee employee) {
+        employeeList.add(employee);
+        System.out.println("Added Employee: " + employee.getName());
+    }
+
+    public List<Employee> getAllEmployees() {
+        return employeeList;
+    }
+}
+
+
+4️⃣ HRApp.java (Main class)
+package com.hrapp;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class HRApp {
+    public static void main(String[] args) {
+        ApplicationContext context = new ClassPathXmlApplicationContext("applicationContext.xml");
+
+        EmployeeService empService = (EmployeeService) context.getBean("employeeService");
+
+        empService.addEmployee(new Employee(1, "Alice", "Finance"));
+        empService.addEmployee(new Employee(2, "Bob", "HR"));
+        empService.addEmployee(new Employee(3, "Charlie", "IT"));
+
+        System.out.println("\nAll Employees:");
+        for (Employee e : empService.getAllEmployees()) {
+            System.out.println(e);
+        }
+
+        ((ClassPathXmlApplicationContext) context).close();
+    }
+}
+
+
+5️⃣ applicationContext.xml (Spring Configuration)
+
+Place this file in the src/main/resources or src directory.
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="employeeService" class="com.hrapp.EmployeeServiceImpl" />
+</beans>

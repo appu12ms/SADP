@@ -1,0 +1,104 @@
+slip 16
+
+Q.1 Write a Java Program to implement Observer Design Pattern for number conversion. 
+Accept a number in Decimal form and represent it in Hexadecimal, Octal and Binary. 
+Change the Number and it reflects in other forms also
+
+
+import java.util.*;
+
+// Subject
+class NumberSubject {
+    private List<NumberObserver> observers = new ArrayList<>();
+    private int number;
+
+    public void attach(NumberObserver observer) {
+        observers.add(observer);
+    }
+
+    public void detach(NumberObserver observer) {
+        observers.remove(observer);
+    }
+
+    public void setNumber(int number) {
+        this.number = number;
+        notifyAllObservers();
+    }
+
+    public int getNumber() {
+        return number;
+    }
+
+    private void notifyAllObservers() {
+        for (NumberObserver observer : observers) {
+            observer.update();
+        }
+    }
+}
+
+// Observer interface
+interface NumberObserver {
+    void update();
+}
+
+// Concrete Observers
+class HexObserver implements NumberObserver {
+    private NumberSubject subject;
+
+    public HexObserver(NumberSubject subject) {
+        this.subject = subject;
+        this.subject.attach(this);
+    }
+
+    public void update() {
+        System.out.println("Hexadecimal: " + Integer.toHexString(subject.getNumber()).toUpperCase());
+    }
+}
+
+class OctalObserver implements NumberObserver {
+    private NumberSubject subject;
+
+    public OctalObserver(NumberSubject subject) {
+        this.subject = subject;
+        this.subject.attach(this);
+    }
+
+    public void update() {
+        System.out.println("Octal: " + Integer.toOctalString(subject.getNumber()));
+    }
+}
+
+class BinaryObserver implements NumberObserver {
+    private NumberSubject subject;
+
+    public BinaryObserver(NumberSubject subject) {
+        this.subject = subject;
+        this.subject.attach(this);
+    }
+
+    public void update() {
+        System.out.println("Binary: " + Integer.toBinaryString(subject.getNumber()));
+    }
+}
+
+// Test class
+public class NumberConversionObserverDemo {
+    public static void main(String[] args) {
+        NumberSubject subject = new NumberSubject();
+
+        new HexObserver(subject);
+        new OctalObserver(subject);
+        new BinaryObserver(subject);
+
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+            System.out.print("\nEnter a decimal number (or -1 to exit): ");
+            int num = sc.nextInt();
+            if (num == -1) break;
+            subject.setNumber(num);
+        }
+
+        sc.close();
+    }
+}

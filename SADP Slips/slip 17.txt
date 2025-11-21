@@ -1,0 +1,76 @@
+slip 17
+
+Q.1 Write a Java Program to implement Abstract Factory Pattern for Shape interface.
+
+// Product interface
+interface Shape {
+    void draw();
+}
+
+// Concrete Products
+class Circle implements Shape {
+    public void draw() {
+        System.out.println("Drawing a Circle");
+    }
+}
+
+class Rectangle implements Shape {
+    public void draw() {
+        System.out.println("Drawing a Rectangle");
+    }
+}
+
+class Square implements Shape {
+    public void draw() {
+        System.out.println("Drawing a Square");
+    }
+}
+
+// Abstract Factory
+interface AbstractFactory {
+    Shape getShape(String shapeType);
+}
+
+// Concrete Factory
+class ShapeFactory implements AbstractFactory {
+    public Shape getShape(String shapeType) {
+        if (shapeType == null) {
+            return null;
+        }
+        if (shapeType.equalsIgnoreCase("CIRCLE")) {
+            return new Circle();
+        } else if (shapeType.equalsIgnoreCase("RECTANGLE")) {
+            return new Rectangle();
+        } else if (shapeType.equalsIgnoreCase("SQUARE")) {
+            return new Square();
+        }
+        return null;
+    }
+}
+
+// Factory Producer
+class FactoryProducer {
+    public static AbstractFactory getFactory() {
+        return new ShapeFactory();
+    }
+}
+
+// Test class
+public class AbstractFactoryPatternDemo {
+    public static void main(String[] args) {
+        // Get Shape factory
+        AbstractFactory shapeFactory = FactoryProducer.getFactory();
+
+        // Create Circle
+        Shape shape1 = shapeFactory.getShape("CIRCLE");
+        shape1.draw();
+
+        // Create Rectangle
+        Shape shape2 = shapeFactory.getShape("RECTANGLE");
+        shape2.draw();
+
+        // Create Square
+        Shape shape3 = shapeFactory.getShape("SQUARE");
+        shape3.draw();
+    }
+}

@@ -1,0 +1,71 @@
+slip 13
+
+
+Q.1 Write a Java Program to implement an Adapter design pattern in mobile charger. 
+Define two classes – Volt (to measure volts) and Socket (producing constant volts of 
+120V). Build an adapter that can produce 3 volts, 12 volts and default 120 volts. 
+Implements Adapter pattern using Class Adapter
+
+// Volt class to hold voltage value
+class Volt {
+    private int volts;
+
+    public Volt(int volts) {
+        this.volts = volts;
+    }
+
+    public int getVolts() {
+        return volts;
+    }
+
+    public void setVolts(int volts) {
+        this.volts = volts;
+    }
+}
+
+// Target interface
+interface SocketAdapter {
+    Volt get120Volt();
+    Volt get12Volt();
+    Volt get3Volt();
+}
+
+// Adaptee
+class Socket {
+    public Volt getVolt() {
+        return new Volt(120);
+    }
+}
+
+// Class Adapter (using inheritance)
+class SocketClassAdapter extends Socket implements SocketAdapter {
+
+    public Volt get120Volt() {
+        return getVolt();
+    }
+
+    public Volt get12Volt() {
+        Volt v = getVolt();
+        return convertVolt(v, 10); // 120/10 = 12V
+    }
+
+    public Volt get3Volt() {
+        Volt v = getVolt();
+        return convertVolt(v, 40); // 120/40 = 3V
+    }
+
+    private Volt convertVolt(Volt v, int divider) {
+        return new Volt(v.getVolts() / divider);
+    }
+}
+
+// Test class
+public class ClassAdapterDemo {
+    public static void main(String[] args) {
+        SocketAdapter adapter = new SocketClassAdapter();
+
+        System.out.println("Default Volt: " + adapter.get120Volt().getVolts() + "V");
+        System.out.println("12 Volt Adapter: " + adapter.get12Volt().getVolts() + "V");
+        System.out.println("3 Volt Adapter: " + adapter.get3Volt().getVolts() + "V");
+    }
+}

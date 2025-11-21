@@ -1,0 +1,82 @@
+slip 18
+
+Q.1 Write a JAVA Program to implement built-in support (java.util.Observable) Weather 
+station with members temperature, humidity, pressure and methods 
+mesurmentsChanged(), setMesurment(), getTemperature(), getHumidity(), 
+getPressure()
+
+
+
+import java.util.Observable;
+import java.util.Observer;
+
+// Observable class
+class WeatherData extends Observable {
+    private float temperature;
+    private float humidity;
+    private float pressure;
+
+    public void measurementsChanged() {
+        setChanged(); // marks this Observable as changed
+        notifyObservers(); // notifies all observers
+    }
+
+    public void setMeasurements(float temperature, float humidity, float pressure) {
+        this.temperature = temperature;
+        this.humidity = humidity;
+        this.pressure = pressure;
+        measurementsChanged();
+    }
+
+    public float getTemperature() {
+        return temperature;
+    }
+
+    public float getHumidity() {
+        return humidity;
+    }
+
+    public float getPressure() {
+        return pressure;
+    }
+}
+
+// Observer class
+class CurrentConditionsDisplay implements Observer {
+    Observable observable;
+    private float temperature;
+    private float humidity;
+    private float pressure;
+
+    public CurrentConditionsDisplay(Observable observable) {
+        this.observable = observable;
+        observable.addObserver(this);
+    }
+
+    @Override
+    public void update(Observable obs, Object arg) {
+        if (obs instanceof WeatherData) {
+            WeatherData weatherData = (WeatherData) obs;
+            this.temperature = weatherData.getTemperature();
+            this.humidity = weatherData.getHumidity();
+            this.pressure = weatherData.getPressure();
+            display();
+        }
+    }
+
+    public void display() {
+        System.out.println("Current conditions: " + temperature + "°C, " + humidity + "% humidity, Pressure: " + pressure + " hPa");
+    }
+}
+
+// Test class
+public class WeatherStation {
+    public static void main(String[] args) {
+        WeatherData weatherData = new WeatherData();
+        CurrentConditionsDisplay currentDisplay = new CurrentConditionsDisplay(weatherData);
+
+        weatherData.setMeasurements(25.0f, 65.0f, 1013.0f);
+        weatherData.setMeasurements(27.5f, 70.0f, 1012.0f);
+        weatherData.setMeasurements(22.0f, 90.0f, 1009.0f);
+    }
+}

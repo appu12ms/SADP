@@ -1,0 +1,103 @@
+slip 19
+
+Q.1 Write a Java Program to implement Factory method for Pizza Store with createPizza(), 
+orederPizza(), prepare(), Bake(), cut(), box(). Use this to create variety of pizza’s 
+like NyStyleCheesePizza, ChicagoStyleCheesePizza etc. 
+
+// Product
+abstract class Pizza {
+    String name;
+
+    public abstract void prepare();
+
+    public void bake() {
+        System.out.println(name + " is baking");
+    }
+
+    public void cut() {
+        System.out.println(name + " is being cut");
+    }
+
+    public void box() {
+        System.out.println(name + " is being boxed");
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+
+// Concrete Products
+class NYStyleCheesePizza extends Pizza {
+    public NYStyleCheesePizza() {
+        name = "NY Style Cheese Pizza";
+    }
+
+    public void prepare() {
+        System.out.println("Preparing " + name + " with thin crust and NY style toppings");
+    }
+}
+
+class ChicagoStyleCheesePizza extends Pizza {
+    public ChicagoStyleCheesePizza() {
+        name = "Chicago Style Cheese Pizza";
+    }
+
+    public void prepare() {
+        System.out.println("Preparing " + name + " with thick crust and Chicago style toppings");
+    }
+}
+
+// Creator
+abstract class PizzaStore {
+    public Pizza orderPizza(String type) {
+        Pizza pizza = createPizza(type);
+        if (pizza != null) {
+            pizza.prepare();
+            pizza.bake();
+            pizza.cut();
+            pizza.box();
+        }
+        return pizza;
+    }
+
+    // Factory Method
+    protected abstract Pizza createPizza(String type);
+}
+
+// Concrete Creators
+class NYPizzaStore extends PizzaStore {
+    protected Pizza createPizza(String type) {
+        if (type.equalsIgnoreCase("CHEESE")) {
+            return new NYStyleCheesePizza();
+        }
+        return null;
+    }
+}
+
+class ChicagoPizzaStore extends PizzaStore {
+    protected Pizza createPizza(String type) {
+        if (type.equalsIgnoreCase("CHEESE")) {
+            return new ChicagoStyleCheesePizza();
+        }
+        return null;
+    }
+}
+
+// Test class
+public class FactoryMethodPizzaDemo {
+    public static void main(String[] args) {
+        PizzaStore nyStore = new NYPizzaStore();
+        PizzaStore chicagoStore = new ChicagoPizzaStore();
+
+        Pizza pizza1 = nyStore.orderPizza("CHEESE");
+        System.out.println("Ordered a " + pizza1.getName() + "\n");
+
+        Pizza pizza2 = chicagoStore.orderPizza("CHEESE");
+        System.out.println("Ordered a " + pizza2.getName() + "\n");
+    }
+}

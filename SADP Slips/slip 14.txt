@@ -1,0 +1,111 @@
+slip 14 
+Q.1 Write a Java Program to implement Command Design Pattern for Command Interface 
+with execute() . Use this to create variety of commands for LightOnCommand, 
+LightOffCommand, GarageDoorUpCommand, StereoOnWithCDComman. 
+
+// Command interface
+interface Command {
+    void execute();
+}
+
+// Receiver classes
+class Light {
+    public void on() {
+        System.out.println("Light is ON");
+    }
+
+    public void off() {
+        System.out.println("Light is OFF");
+    }
+}
+
+class GarageDoor {
+    public void up() {
+        System.out.println("Garage Door is OPEN");
+    }
+
+    public void down() {
+        System.out.println("Garage Door is CLOSED");
+    }
+}
+
+class Stereo {
+    public void on() {
+        System.out.println("Stereo is ON");
+    }
+
+    public void off() {
+        System.out.println("Stereo is OFF");
+    }
+
+    public void setCD() {
+        System.out.println("Stereo is set for CD input");
+    }
+
+    public void setVolume(int volume) {
+        System.out.println("Stereo volume set to " + volume);
+    }
+}
+
+// Concrete Commands
+class LightOnCommand implements Command {
+    private Light light;
+    public LightOnCommand(Light light) { this.light = light; }
+    public void execute() { light.on(); }
+}
+
+class LightOffCommand implements Command {
+    private Light light;
+    public LightOffCommand(Light light) { this.light = light; }
+    public void execute() { light.off(); }
+}
+
+class GarageDoorUpCommand implements Command {
+    private GarageDoor garageDoor;
+    public GarageDoorUpCommand(GarageDoor garageDoor) { this.garageDoor = garageDoor; }
+    public void execute() { garageDoor.up(); }
+}
+
+class StereoOnWithCDCommand implements Command {
+    private Stereo stereo;
+    public StereoOnWithCDCommand(Stereo stereo) { this.stereo = stereo; }
+    public void execute() {
+        stereo.on();
+        stereo.setCD();
+        stereo.setVolume(11);
+    }
+}
+
+// Invoker class
+class RemoteControl {
+    private Command slot;
+    public void setCommand(Command command) { slot = command; }
+    public void pressButton() { slot.execute(); }
+}
+
+// Test class
+public class CommandPatternDemo {
+    public static void main(String[] args) {
+        RemoteControl remote = new RemoteControl();
+
+        Light livingRoomLight = new Light();
+        GarageDoor garageDoor = new GarageDoor();
+        Stereo stereo = new Stereo();
+
+        // Setting and executing LightOnCommand
+        remote.setCommand(new LightOnCommand(livingRoomLight));
+        remote.pressButton();
+
+        // Setting and executing LightOffCommand
+        remote.setCommand(new LightOffCommand(livingRoomLight));
+        remote.pressButton();
+
+        // Setting and executing GarageDoorUpCommand
+        remote.setCommand(new GarageDoorUpCommand(garageDoor));
+        remote.pressButton();
+
+        // Setting and executing StereoOnWithCDCommand
+        remote.setCommand(new StereoOnWithCDCommand(stereo));
+        remote.pressButton();
+    }
+}

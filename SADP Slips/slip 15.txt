@@ -1,0 +1,111 @@
+slip 15
+ 
+Q.1 Write a Java Program to implement Facade Design Pattern for Home Theater 
+
+// Subsystem classes
+class Amplifier {
+    public void on() { System.out.println("Amplifier ON"); }
+    public void off() { System.out.println("Amplifier OFF"); }
+    public void setVolume(int level) { System.out.println("Amplifier volume set to " + level); }
+}
+
+class Tuner {
+    public void on() { System.out.println("Tuner ON"); }
+    public void off() { System.out.println("Tuner OFF"); }
+}
+
+class DvdPlayer {
+    public void on() { System.out.println("DVD Player ON"); }
+    public void off() { System.out.println("DVD Player OFF"); }
+    public void play(String movie) { System.out.println("Playing movie: " + movie); }
+    public void stop() { System.out.println("Stopping DVD"); }
+    public void eject() { System.out.println("Ejecting DVD"); }
+}
+
+class Projector {
+    public void on() { System.out.println("Projector ON"); }
+    public void off() { System.out.println("Projector OFF"); }
+    public void wideScreenMode() { System.out.println("Projector in widescreen mode"); }
+}
+
+class TheaterLights {
+    public void dim(int level) { System.out.println("Lights dimmed to " + level + "%"); }
+    public void on() { System.out.println("Lights ON"); }
+}
+
+class Screen {
+    public void down() { System.out.println("Screen down"); }
+    public void up() { System.out.println("Screen up"); }
+}
+
+class PopcornPopper {
+    public void on() { System.out.println("Popcorn Popper ON"); }
+    public void off() { System.out.println("Popcorn Popper OFF"); }
+    public void pop() { System.out.println("Popping popcorn!"); }
+}
+
+// Facade
+class HomeTheaterFacade {
+    private Amplifier amp;
+    private Tuner tuner;
+    private DvdPlayer dvd;
+    private Projector projector;
+    private TheaterLights lights;
+    private Screen screen;
+    private PopcornPopper popper;
+
+    public HomeTheaterFacade(Amplifier amp, Tuner tuner, DvdPlayer dvd, Projector projector,
+                             TheaterLights lights, Screen screen, PopcornPopper popper) {
+        this.amp = amp;
+        this.tuner = tuner;
+        this.dvd = dvd;
+        this.projector = projector;
+        this.lights = lights;
+        this.screen = screen;
+        this.popper = popper;
+    }
+
+    public void watchMovie(String movie) {
+        System.out.println("\nGet ready to watch a movie...");
+        popper.on();
+        popper.pop();
+        lights.dim(10);
+        screen.down();
+        projector.on();
+        projector.wideScreenMode();
+        amp.on();
+        amp.setVolume(5);
+        dvd.on();
+        dvd.play(movie);
+    }
+
+    public void endMovie() {
+        System.out.println("\nShutting movie theater down...");
+        popper.off();
+        lights.on();
+        screen.up();
+        projector.off();
+        amp.off();
+        dvd.stop();
+        dvd.eject();
+        dvd.off();
+    }
+}
+
+// Test class
+public class HomeTheaterFacadeDemo {
+    public static void main(String[] args) {
+        Amplifier amp = new Amplifier();
+        Tuner tuner = new Tuner();
+        DvdPlayer dvd = new DvdPlayer();
+        Projector projector = new Projector();
+        TheaterLights lights = new TheaterLights();
+        Screen screen = new Screen();
+        PopcornPopper popper = new PopcornPopper();
+
+        HomeTheaterFacade homeTheater = new HomeTheaterFacade(amp, tuner, dvd, projector, lights, screen, popper);
+
+        homeTheater.watchMovie("Inception");
+        homeTheater.endMovie();
+    }
+}

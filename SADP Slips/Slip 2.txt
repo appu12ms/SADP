@@ -1,0 +1,47 @@
+Slip 2
+Write a Java Program to implement Singleton pattern for multithreading 
+
+
+import java.io.*;
+
+class LowerCaseFilterReader extends FilterReader {
+    protected LowerCaseFilterReader(Reader in) {
+        super(in);
+    }
+
+    @Override
+    public int read() throws IOException {
+        int c = super.read();
+        if (c == -1) return -1;
+        return Character.toLowerCase((char) c);
+    }
+
+    @Override
+    public int read(char[] cbuf, int off, int len) throws IOException {
+        int result = super.read(cbuf, off, len);
+        if (result == -1) return -1;
+        for (int i = off; i < off + result; i++) {
+            cbuf[i] = Character.toLowerCase(cbuf[i]);
+        }
+        return result;
+    }
+}
+
+public class LowerCaseDecoratorDemo {
+    public static void main(String[] args) {
+        try {
+            FileReader fr = new FileReader("input.txt");
+            LowerCaseFilterReader lfr = new LowerCaseFilterReader(fr);
+            FileWriter fw = new FileWriter("output.txt");
+            int c;
+            while ((c = lfr.read()) != -1) {
+                fw.write(c);
+            }
+            lfr.close();
+            fw.close();
+            System.out.println("Conversion completed! Check 'output.txt' for lowercase text.");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}

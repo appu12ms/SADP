@@ -1,0 +1,77 @@
+slip 6
+Q.1 
+Write a Java Program to implement command pattern to test Remote Control
+
+interface Command {
+    void execute();
+    void undo();
+}
+
+class Light {
+    public void on() {
+        System.out.println("Light is ON");
+    }
+    public void off() {
+        System.out.println("Light is OFF");
+    }
+}
+
+class LightOnCommand implements Command {
+    private Light light;
+    public LightOnCommand(Light light) {
+        this.light = light;
+    }
+    public void execute() {
+        light.on();
+    }
+    public void undo() {
+        light.off();
+    }
+}
+
+class LightOffCommand implements Command {
+    private Light light;
+    public LightOffCommand(Light light) {
+        this.light = light;
+    }
+    public void execute() {
+        light.off();
+    }
+    public void undo() {
+        light.on();
+    }
+}
+
+class RemoteControl {
+    private Command command;
+    public void setCommand(Command command) {
+        this.command = command;
+    }
+    public void pressButton() {
+        command.execute();
+    }
+    public void pressUndo() {
+        command.undo();
+    }
+}
+
+public class CommandPatternDemo {
+    public static void main(String[] args) {
+        RemoteControl remote = new RemoteControl();
+        Light livingRoomLight = new Light();
+
+        Command lightOn = new LightOnCommand(livingRoomLight);
+        Command lightOff = new LightOffCommand(livingRoomLight);
+
+        System.out.println("Turning light ON using remote:");
+        remote.setCommand(lightOn);
+        remote.pressButton();
+
+        System.out.println("\nTurning light OFF using remote:");
+        remote.setCommand(lightOff);
+        remote.pressButton();
+
+        System.out.println("\nUndo last command:");
+        remote.pressUndo();
+    }
+}

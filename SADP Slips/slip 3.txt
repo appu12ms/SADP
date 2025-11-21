@@ -1,0 +1,74 @@
+slip 3
+
+Write a JAVA Program to implement built-in support (java.util.Observable) Weather 
+station with members temperature, humidity, pressure and methods 
+mesurmentsChanged(), setMesurment(), getTemperature(), getHumidity(), 
+getPressure()
+
+
+import java.util.Observable;
+import java.util.Observer;
+
+class WeatherStation extends Observable {
+    private float temperature;
+    private float humidity;
+    private float pressure;
+
+    public float getTemperature() {
+        return temperature;
+    }
+
+    public float getHumidity() {
+        return humidity;
+    }
+
+    public float getPressure() {
+        return pressure;
+    }
+
+    public void measurementsChanged() {
+        setChanged();
+        notifyObservers();
+    }
+
+    public void setMeasurement(float temperature, float humidity, float pressure) {
+        this.temperature = temperature;
+        this.humidity = humidity;
+        this.pressure = pressure;
+        measurementsChanged();
+    }
+}
+
+class CurrentConditionsDisplay implements Observer {
+    private float temperature;
+    private float humidity;
+
+    public CurrentConditionsDisplay(Observable observable) {
+        observable.addObserver(this);
+    }
+
+    @Override
+    public void update(Observable obs, Object arg) {
+        if (obs instanceof WeatherStation) {
+            WeatherStation ws = (WeatherStation) obs;
+            this.temperature = ws.getTemperature();
+            this.humidity = ws.getHumidity();
+            display();
+        }
+    }
+
+    public void display() {
+        System.out.println("Current conditions: " + temperature + "°C and " + humidity + "% humidity");
+    }
+}
+
+public class WeatherStationDemo {
+    public static void main(String[] args) {
+        WeatherStation weatherStation = new WeatherStation();
+        CurrentConditionsDisplay currentDisplay = new CurrentConditionsDisplay(weatherStation);
+
+        weatherStation.setMeasurement(30.5f, 65f, 1013f);
+        weatherStation.setMeasurement(28.2f, 70f, 1012f);
+        weatherStation.setMeasurement(32.1f, 60f, 1010f);
+    }
+}
